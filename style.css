@@ -79,3 +79,12 @@ button:hover,
         font-size: 24px;
     }
 }
+.attempt-counter {
+    display: inline-block;
+    background-color: #f1f6ed;
+    color: #315c38;
+    padding: 10px 18px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-weight: bold;
+}

@@ -15,6 +15,7 @@
 
     <main class="container">
 
+        
         <!-- Landing screen -->
         <section id="landing-screen">
 
@@ -78,6 +79,9 @@
 
         </section>
 
+        <div class="attempt-counter">
+        Attempts: <span id="attempts">0</span>
+        </div>
 
         <!-- Tableau dashboard -->
         <section class="dashboard">
@@ -106,10 +110,11 @@
 
         // Probability of encountering a squirrel
         const SQUIRREL_CHANCE = 0.07;
-
+        let attempts = 0;
 
         function checkEncounter() {
-
+            attempts++;
+            document.getElementById("attempts").textContent = attempts;
             const randomNumber = Math.random();
 
             // 7% chance of success
