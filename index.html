@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Squirrel Encounter</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <!-- Landing screen -->
+        <section id="landing-screen">
+
+            <h1>Squirrel Encounter Simulator</h1>
+
+            <p>
+                Approach the tree and see if a squirrel approaches you!
+                You have a 7% chance of encountering one.
+            </p>
+
+            <img
+                src="images/tree.jpg"
+                alt="A tree in the woods"
+                class="main-image"
+            >
+
+            <button onclick="checkEncounter()">
+                Approach the Tree
+            </button>
+
+        </section>
+
+
+        <!-- Successful encounter -->
+        <section id="success-screen" class="hidden">
+
+            <h1>A SQUIRREL HAS APPROACHED YOU!</h1>
+
+            <p>
+                Congratulations! You've been chosen by a squirrel.
+            </p>
+
+            <img
+                src="images/squirrel.jpg"
+                alt="A squirrel"
+                class="main-image"
+            >
+
+        </section>
+
+
+        <!-- Failed encounter -->
+        <section id="failure-screen" class="hidden">
+
+            <h1>No Squirrel Today...</h1>
+
+            <p>
+                The squirrels aren't interested in you today.
+                Better luck next time!
+            </p>
+
+            <img
+                src="images/tree.jpg"
+                alt="A tree in the woods"
+                class="main-image"
+            >
+
+            <button onclick="returnToLanding()">
+                Try Again
+            </button>
+
+        </section>
+
+
+        <!-- Tableau dashboard -->
+        <section class="dashboard">
+
+            <h2>Explore the World of Squirrels</h2>
+
+            <p>
+                Want to learn more about squirrels?
+                Check out our interactive squirrel data dashboard.
+            </p>
+
+            <a
+                href="https://public.tableau.com/app/profile/matt2897/viz/NYCSquirrels_17949645344640/SquirrelsofNYC"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="tableau-button"
+            >
+                Explore Squirrel Data
+            </a>
+
+        </section>
+
+    </main>
+
+    <script>
+
+        // Probability of encountering a squirrel
+        const SQUIRREL_CHANCE = 0.07;
+
+
+        function checkEncounter() {
+
+            const randomNumber = Math.random();
+
+            // 7% chance of success
+            if (randomNumber < SQUIRREL_CHANCE) {
+
+                document.getElementById("landing-screen")
+                    .classList.add("hidden");
+
+                document.getElementById("failure-screen")
+                    .classList.add("hidden");
+
+                document.getElementById("success-screen")
+                    .classList.remove("hidden");
+
+            } else {
+
+                document.getElementById("landing-screen")
+                    .classList.add("hidden");
+
+                document.getElementById("success-screen")
+                    .classList.add("hidden");
+
+                document.getElementById("failure-screen")
+                    .classList.remove("hidden");
+
+            }
+
+        }
+
+
+        function returnToLanding() {
+
+            document.getElementById("success-screen")
+                .classList.add("hidden");
+
+            document.getElementById("failure-screen")
+                .classList.add("hidden");
+
+            document.getElementById("landing-screen")
+                .classList.remove("hidden");
+
+        }
+
+    </script>
+
+</body>
+
+</html>
